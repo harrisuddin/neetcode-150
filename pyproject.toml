@@ -1,0 +1,14 @@
+[project]
+name = "neetcode-150"
+version = "1.0.0"
+description = "All 150 NeetCode problems with descriptions, solutions, and test harnesses — works fully offline."
+requires-python = ">=3.9"
+dependencies = [
+    "pytest>=7.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["problems", "aws-interview-questions"]
+python_files = ["test_solution.py"]
+python_functions = ["test_"]
+addopts = "-v --import-mode=importlib"

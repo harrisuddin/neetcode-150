@@ -1,0 +1,45 @@
+"""
+String Compression (LeetCode 443)
+
+Given an array of characters chars, compress it using the following algorithm:
+
+Begin with an empty string s. For each group of consecutive repeating
+characters in chars:
+- If the group's length is 1, append the character to s.
+- Otherwise, append the character followed by the group's length.
+
+The compressed string s should not be returned separately; instead, modify
+the input array chars in-place. After you are done modifying the input array,
+return the new length of the array.
+
+You must write an algorithm that uses only constant extra space.
+
+Time Complexity: O(N)
+Space Complexity: O(1)
+"""
+
+from typing import List
+
+
+class Solution:
+    def compress(self, chars: List[str]) -> int:
+        write = 0
+        read = 0
+        n = len(chars)
+
+        while read < n:
+            char = chars[read]
+            count = 0
+            while read < n and chars[read] == char:
+                read += 1
+                count += 1
+
+            chars[write] = char
+            write += 1
+
+            if count > 1:
+                for digit in str(count):
+                    chars[write] = digit
+                    write += 1
+
+        return write
